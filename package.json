@@ -42,7 +42,7 @@
     "cypress-on-fix": "^1.1.0",
     "cypress-split": "^1.25.4",
     "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-chai-friendly": "^1.2.1",
     "eslint-plugin-cypress": "^7.2.0",
     "eslint-plugin-import": "^2.32.0",
