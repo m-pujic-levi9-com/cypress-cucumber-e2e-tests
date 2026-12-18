@@ -90,26 +90,24 @@ jobs:
         if: ${{ matrix.browser != 'firefox' }}
         uses: cypress-io/github-action@v7
         with:
-          expose: ENV=local,tags=not @bug
+          expose: ENV=local,tags=not @bug,messagesOutput=cypress/reports/messages/cucumber-${{ matrix.browser }}-${{ matrix.splitIndex }}_${{ matrix.splitTotal }}.ndjson
           browser: ${{ matrix.browser }}
           command-prefix: '--'
         env:
           SPLIT: ${{ matrix.splitTotal }}
           SPLIT_INDEX: ${{ matrix.splitIndex }}
-          CYPRESS_messagesOutput: cypress/reports/messages/cucumber-${{ matrix.browser }}-${{ matrix.splitIndex }}_${{ matrix.splitTotal }}.ndjson
       - name: Cypress Run (for Firefox)
         id: cypress-run-firefox
         if: ${{ matrix.browser == 'firefox' }}
         uses: cypress-io/github-action@v7
         with:
           config: video=false
-          expose: ENV=local,tags=not @bug
+          expose: ENV=local,tags=not @bug,messagesOutput=cypress/reports/messages/cucumber-${{ matrix.browser }}-${{ matrix.splitIndex }}_${{ matrix.splitTotal }}.ndjson
           browser: ${{ matrix.browser }}
           command-prefix: '--'
         env:
           SPLIT: ${{ matrix.splitTotal }}
           SPLIT_INDEX: ${{ matrix.splitIndex }}
-          CYPRESS_messagesOutput: cypress/reports/messages/cucumber-${{ matrix.browser }}-${{ matrix.splitIndex }}_${{ matrix.splitTotal }}.ndjson
       - name: Upload Allure Results
         id: upload-allure-results
         uses: actions/upload-artifact@v7

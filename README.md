@@ -58,7 +58,7 @@ Example of above commands with possible variables:
 - `npx cypress run --spec "**/login.feature" --expose ENV=local` - Execute Login feature without opening the Cypress UI on Local environment
 - `npx cypress run --expose ENV=prod,tags='(@booking or @contact) and (not @bug)'` - Execute tests tagged with `@booking` or `@contact` which are not also tagged with `@bug`, without opening the Cypress UI on Production environment
 
-`ENV` and `tags` must be passed via `--expose` (not `--env`), since Cypress 16 / cucumber-preprocessor v27+ resolve plugin configuration overrides through `Cypress.expose()`, and `ENV` is read the same way in this project's own support code.
+`ENV`, `tags` and any other cucumber-preprocessor configuration override (e.g. `messagesOutput`) must be passed via `--expose`, not via `--env` or `CYPRESS_*` environment variables (e.g. `CYPRESS_messagesOutput`). Since Cypress 16 / cucumber-preprocessor v27+, plugin configuration overrides are resolved through `Cypress.expose()`, and `ENV` is read the same way in this project's own support code. `--env` and `CYPRESS_*` environment variables only populate Cypress's `env` configuration, so values passed that way are silently ignored.
 
 Some of predefined scripts in [`package.json`](/package.json) are doing same thing as commands above:
 
@@ -183,6 +183,7 @@ This GitHub Actions workflow automates the execution of Cypress tests, organizes
    - Executes Cypress tests for each browser, divided into multiple parts for parallelism.
       - Firefox tests are specifically configured with `video=false` as video recording currently doesn't work on Firefox.
    - Generates test artifacts (Allure results and Cucumber messages).
+      - Each job saves its Cucumber messages as `cucumber-<browser>-<splitIndex>_<splitTotal>.ndjson` by passing `messagesOutput` through the `expose` input of `cypress-io/github-action` (a `CYPRESS_messagesOutput` environment variable is ignored by cucumber-preprocessor since Cypress 16). These unique file names are required, as the Report Job downloads all Cucumber messages into a single folder and merges them per browser.
    - Uploads artifacts for further processing.
 
 3. **Report Job:**
