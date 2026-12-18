@@ -20,6 +20,9 @@ on:
       - synchronize
       - labeled
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Sanity Tests - local - chrome
